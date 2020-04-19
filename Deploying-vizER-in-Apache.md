@@ -1,4 +1,3 @@
-## Introduction
 
 vizER is an interactive web application developed using [Shiny R package](https://shiny.rstudio.com/). In order to make it available on the Internet, Shiny developments need to be deployed on a web server.
 
