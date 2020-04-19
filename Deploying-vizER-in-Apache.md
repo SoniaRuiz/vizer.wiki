@@ -52,9 +52,35 @@ sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
 
+## Editing the Rprofile.site file
+
+Additionally, we add the following line into our [Rprofile.site](https://github.com/SoniaRuiz/vizER/blob/master/Rprofile.site) file:
+
+```s
+local({
+   options(shiny.port = 3838, shiny.host = "0.0.0.0")
+})
+```
+
 ## Generating a Dockerfile
 
 Docker images are built from instructions detailed within a Dockerfile. In this case, our [Dockerfile](https://github.com/SoniaRuiz/vizER/blob/master/Dockerfile) will contain a collection of instructions representing the following elements:
 * A pre-existing Docker image that contains the installation of R within a particular operating system.
 * The installation of all R packages that are dependencies of Shiny R package.
 * The folder that contains all files of our Shiny app vizER.
+
+
+## Building the Docker image
+
+Now that the Dockerfile has been created, we need to build the Docker image of vizER by using the following command. Please, be aware that it is essential to be located within the same folder that Dockerfile is:
+
+```s
+sudo docker build -t vizER .
+```
+
+## Editing the application.yml file
+
+The configuration of ShinyProxy happens in a single file called 'application.yml'. If we want to ShinyProxy recognise the Docker image of a Shiny app, it has to be specified within the specs block.
+
+For further details, please visit the [application.yml](https://github.com/SoniaRuiz/vizER/blob/master/application.yml) file created for vizER.
+```
