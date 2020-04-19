@@ -82,5 +82,42 @@ sudo docker build -t vizER .
 
 The configuration of ShinyProxy happens in a single file called 'application.yml'. If we want to ShinyProxy recognise the Docker image of a Shiny app, it has to be specified within the specs block.
 
-For further details, please visit the [application.yml](https://github.com/SoniaRuiz/vizER/blob/master/application.yml) file created for vizER.
+For further details, please visit the [application.yml](https://github.com/SoniaRuiz/vizER/blob/master/application.yml) file generated for vizER or the official [documentation](https://www.shinyproxy.io/configuration/).
 ```
+
+## Configuring Apache
+
+Finally, to deploy vizER at the http://servername/browser/ URL, we have to add the following lines into the Apache configuration file placed within the path */etc/httpd/conf.d/*:
+
+```s
+ <Proxy *>
+     Allow from localhost
+ </Proxy>
+ RedirectMatch permanent ^/browser$ /browser/
+ RewriteEngine on
+ RewriteCond %{HTTP:Upgrade} =websocket
+ RewriteRule /browser/(.*) ws://0.0.0.0:2525/browser/$1 [P,L]
+ RewriteCond %{HTTP:Upgrade} !=websocket
+ RewriteRule /browser/(.*) http://0.0.0.0:2525/browser/$1 [P,L]
+ ProxyPass /browser/ http://0.0.0.0:2525/browser/ connectiontimeout=3000 timeout=3000
+ ProxyPassReverse /browser/ http://0.0.0.0:2525/browser/
+ Header edit Location ^/ /browser/
+ ProxyRequests Off
+```
+
+And restart Apache:
+```s
+sudo apachectl restart
+```
+
+## Running vizER
+
+The last step consists of running the generated Docker image of vizER by making use of ShinyProxy. For that purpose, and within the same folder where the application.yml file has been placed, we execute the following line:
+
+```s
+java -jar shinyproxy-2.0.5.jar
+```
+
+If everything has gone as expected, vizER should now be reachable at http://servername/browser/.
+
+***
