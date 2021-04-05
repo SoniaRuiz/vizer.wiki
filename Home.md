@@ -83,7 +83,7 @@ sudo docker build -t vizER .
 The configuration of ShinyProxy happens in a single file called 'application.yml'. If we want to ShinyProxy recognise the Docker image of a Shiny app, it has to be specified within the specs block.
 
 For further details, please visit the [application.yml](https://github.com/SoniaRuiz/vizER/blob/master/application.yml) file generated for vizER or the official [documentation](https://www.shinyproxy.io/configuration/).
-```
+
 
 ## Configuring Apache
 
